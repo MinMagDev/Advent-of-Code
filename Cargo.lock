@@ -3,5 +3,14 @@
 version = 4
 
 [[package]]
+name = "aoc-rust"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6b11e3ba78bd6282489ae1e3a054fb6f70d6e9c46ffc0ac0de81db254a17472c"
+
+[[package]]
 name = "aoc26"
 version = "0.1.0"
+dependencies = [
+ "aoc-rust",
+]

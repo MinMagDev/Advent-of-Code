@@ -1,0 +1,10 @@
+use std::fmt::Display;
+aoc_rust::solution!(XXXX, X);
+
+fn part_one(input: &str) -> Option<impl Display> {
+    None::<u64>
+}
+
+fn part_two(_input: &str) -> Option<impl Display> {
+    None::<u64>
+}

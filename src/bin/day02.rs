@@ -1,17 +1,20 @@
-pub fn solve(input: String) {
+use std::fmt::Display;
+aoc_rust::solution!(2026, 2);
+
+fn part_one(input: &str) -> Option<impl Display> {
     let program_colors = input.trim().chars();
     let program: Vec<isize> = program_colors.map(|x| to_number(x)).collect();
     let steps = simulate(program);
-    println!("Amount of steps taken: {}", steps);
+    Some(steps)
 }
 
-pub fn solve2(input: String) {
+fn part_two(input: &str) -> Option<impl Display> {
     let program_colors = input.trim().chars();
     let mut program: Vec<isize> = program_colors.map(|x| to_number(x)).collect();
     program.sort();
     program.reverse();
     let steps = simulate(program);
-    println!("Amount of steps taken: {}", steps);
+    Some(steps)
 }
 
 fn simulate(program: Vec<isize>) -> isize {
