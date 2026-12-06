@@ -2,14 +2,14 @@ use std::isize;
 
 pub struct Matrix<T: Clone> {
     mat: Vec<T>,
-    width: usize,
-    height: usize,
+    width: u64,
+    height: u64,
 }
 
 impl<T: Clone> Matrix<T> {
-    pub fn new(rows: usize, columns: usize, standard: T) -> Matrix<T> {
+    pub fn new(rows: u64, columns: u64, standard: T) -> Matrix<T> {
         let size = columns * rows;
-        let mat = vec![standard; size];
+        let mat = vec![standard; size as usize];
         //       println!"Initialize m of size {}", mat.len());
         Matrix {
             mat,
@@ -28,21 +28,21 @@ impl<T: Clone> Matrix<T> {
         }
     }
 
-    pub fn set(&mut self, row: usize, column: usize, val: T) {
+    pub fn set(&mut self, row: u64, column: u64, val: T) {
         //println!("Indices n: {}, m: {}", n, m);
         //println!("with width and height = ({},{})", self.width, self.height);
         //println!("Matrix size: {}", self.mat.lecolumn());
 
         let x = self.calc_coords(row, column);
-        self.mat[x] = val;
+        self.mat[x as usize] = val;
     }
 
-    pub fn get(&self, row: usize, column: usize) -> Option<&T> {
+    pub fn get(&self, row: u64, column: u64) -> Option<&T> {
         let x = self.calc_coords(row, column);
-        self.mat.get(x)
+        self.mat.get(x as usize)
     }
 
-    fn calc_coords(&self, row: usize, column: usize) -> usize {
+    fn calc_coords(&self, row: u64, column: u64) -> u64 {
         row * self.width + column
     }
 
@@ -50,6 +50,9 @@ impl<T: Clone> Matrix<T> {
         //self.get(self.width - 1, self.height - 1)
         self.mat.get(self.mat.len() - 1)
     }
+
+    pub fn get_width(&self) -> u64 {self.width}
+    pub fn get_height(&self) -> u64 {self.height}
 }
 
 impl Matrix<isize> {
@@ -73,6 +76,21 @@ impl Matrix<isize> {
         for row in 1..(self.height) {
             let pos: isize = row.try_into().unwrap();
             self.set(row, 0, penalty * pos * -1);
+        }
+    }
+}
+
+impl Matrix<u64> {
+    pub fn print(&self) {
+        for row in 0..(self.height) {
+            for column in 0..(self.width) {
+                let cell = self.get(row, column);
+                match cell {
+                    Some(t) => print!("{} ", *t),
+                    None => print!("  "),
+                }
+            }
+            println!()
         }
     }
 }

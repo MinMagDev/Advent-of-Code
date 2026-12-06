@@ -71,7 +71,7 @@ fn _min_inst_count(barcode: &str) -> usize {
 
     for color in barcode.chars() {
         println!(
-            "Current Min-Instr: {:?} \n Current Max-Instr: {:?} \n Color : {} \n Indecies Min: {} Max: {}",
+            "Current Min-Instr: {:?} \n Current Max-Instr: {:?} \n Color : {} \n Indices Min: {} Max: {}",
             min_instrs, max_instrs, color, min_idx, max_idx
         );
         if min_instrs.is_empty() {
