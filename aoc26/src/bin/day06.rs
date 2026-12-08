@@ -8,20 +8,26 @@ struct EdgeInst {
     ends: Vec<u64>,
 }
 
+#[derive(Clone, Copy)]
+struct Position {
+    x: u64,
+    y: u64,
+}
 fn part_one(input: &str) -> Option<impl Display> {
-    //Tests
-
     //Generate Adjacency Matrix nxn
     let adj_mat = generate_adj_matrix(input);
 
     //Find One Node with exactly two edges
     let corner_id = get_corner(&adj_mat);
     println!("Found one Corner: {}", corner_id);
+
     //Find all Nodes exactly n Steps away
     let candidate_nodes_1 = half_away(&adj_mat, corner_id);
     println!("All candidate nodes: {:?}", candidate_nodes_1);
+
     //Find in these nodes one with exactly two edges
     let new_corner_id = get_corner_from_ids(&adj_mat, &candidate_nodes_1);
+
     //Find all Nodes exactly n Steps away from Node 2
     let candidate_nodes_2 = half_away(&adj_mat, new_corner_id);
     println!("All candidate nodes 2: {:?}", candidate_nodes_1);
@@ -38,13 +44,22 @@ fn part_one(input: &str) -> Option<impl Display> {
     Some(answer)
 }
 
-fn part_two(_input: &str) -> Option<impl Display> {
+fn part_two(input: &str) -> Option<impl Display> {
+    let adj_mat = generate_adj_matrix(input);
+    let corner = get_corner(&adj_mat);
+    let max_id = find_max_id(&get_edges(input));
+
+    println!("{}", max_id);
+
+    let positions: Vec<Position> = vec![Position { x: 0, y: 0 }; max_id as usize];
+
     None::<u64>
 }
 
 fn generate_adj_matrix(input: &str) -> Matrix<u64> {
     let edges = get_edges(input);
     let max_nodes = find_max_id(&edges);
+    println!("mn {}", max_nodes);
 
     let mut adj_mat = Matrix::<u64>::new(max_nodes + 1, max_nodes + 1, 0);
     for edge in edges {
@@ -82,11 +97,11 @@ fn find_max_id(edges: &Vec<EdgeInst>) -> u64 {
     let mut max_id = 0;
 
     for edge in edges {
-        if edge.start > max_id {
+        if edge.start > max_id && edge.start != 2026 {
             max_id = edge.start;
         }
         for end in &edge.ends {
-            if *end > max_id {
+            if *end > max_id && *end != 2026 {
                 max_id = *end
             }
         }
@@ -150,7 +165,6 @@ fn half_away(adj_mat: &Matrix<u64>, start: u64) -> Vec<u64> {
                 new_ids.push(j);
             }
         }
-        println!("New current: {:?}", new_ids);
         if new_ids.len() < old_amount {
             break;
         }
